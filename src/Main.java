@@ -7,8 +7,9 @@ public class Main {
         JPanel mainPanel = new JPanel();
         mainPanel.setOpaque(true);
         mainPanel.setBackground(new Color(0,0,0,0));
-        mainPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        mainPanel.setSize(500,500);
+        FlowLayout layout = new FlowLayout(FlowLayout.LEFT);
+        mainPanel.setLayout(layout);
+        mainPanel.getInsets().set(10,10,10,10);
         mainPanel.setVisible(true);
         mainPanel.doLayout();
 
@@ -16,13 +17,12 @@ public class Main {
         mainPanel.add(mainButton);
 
         Window mainWindow = new Window(null);
-        //mainWindow.setAlwaysOnTop(true);
-        mainWindow.setBounds(mainWindow.getGraphicsConfiguration().getBounds());
+        mainWindow.setAlwaysOnTop(true);
         mainWindow.setVisible(true);
-        mainWindow.setBackground(new Color(140, 140, 140, 55));
+        mainWindow.setBackground(new Color(140, 140, 140, 179));
         mainWindow.pack();
         mainWindow.doLayout();
-        mainWindow.setSize(500,500);
+        mainWindow.setSize(mainPanel.getPreferredSize());
         mainWindow.add(mainPanel);
     }
 }
